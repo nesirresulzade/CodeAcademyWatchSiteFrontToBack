@@ -3,35 +3,44 @@ using WatchSite.Web.Services.Interfaces;
 
 namespace WatchSite.Web.Controllers;
 
-[ApiController]
-[Route("cart")]
-[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class CartController(ICartService cart) : ControllerBase
+public class CartController : Controller
 {
-    private const string CookieName = "Vaxt.Cart";
+    private readonly ICartService _cart;
 
-    [HttpGet]
-    public async Task<IActionResult> Get(CancellationToken ct) =>
-        Ok(await cart.GetAsync(Request.Cookies[CookieName], ct));
-
-    [HttpPost]
-    public async Task<IActionResult> Change([FromForm] int productId, [FromForm] int delta, CancellationToken ct)
+    public CartController(ICartService cart)
     {
-        if (productId <= 0 || delta is not (1 or -1)) return BadRequest();
+        _cart = cart;
+    }
+
+    public async Task<IActionResult> Change(int id, int quantity, string returnUrl)
+    {
+        if (Request.Method != "POST" || id <= 0 || (quantity != 1 && quantity != -1))
+            return RedirectToAction("Index", "Home");
+
         try
         {
-            var result = await cart.ChangeAsync(Request.Cookies[CookieName], productId, delta, ct);
-            if (delta == 1 && !result.Items.Any(x => x.Id == productId)) return NotFound();
-            Response.Cookies.Append(CookieName, cart.Encode(result), new CookieOptions
+            var cookie = Request.Cookies["Vaxt.Cart"];
+            var cart = await _cart.ChangeAsync(cookie, id, quantity, HttpContext.RequestAborted);
+
+            Response.Cookies.Append("Vaxt.Cart", _cart.Encode(cart), new CookieOptions
             {
-                HttpOnly = true, Secure = Request.IsHttps, SameSite = SameSiteMode.Lax,
-                MaxAge = TimeSpan.FromDays(30), Path = "/"
+                HttpOnly = true,
+                Secure = Request.IsHttps,
+                SameSite = SameSiteMode.Lax,
+                MaxAge = TimeSpan.FromDays(30),
+                Path = "/"
             });
-            return Ok(result);
+
+            TempData["OpenCart"] = true;
         }
         catch (ArgumentOutOfRangeException)
         {
-            return BadRequest();
+            TempData["CartError"] = "Səbətdəki məhsul sayı limitə çatıb.";
         }
+
+        if (Url.IsLocalUrl(returnUrl))
+            return LocalRedirect(returnUrl);
+
+        return RedirectToAction("Index", "Home");
     }
 }

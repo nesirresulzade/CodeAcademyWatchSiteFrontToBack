@@ -1,7 +1,31 @@
-<div id="cart-config" hidden data-url="@Url.Action("Get", "Cart")">@Html.AntiForgeryToken()</div>
-<dialog id="cart" aria-labelledby="cart-title">
-  <form method="dialog"><button class="close-cart" aria-label="Bağla">×</button></form>
-  <h2 id="cart-title">Səbət</h2>
-  <ul class="cart-items"></ul>
-  <p class="cart-total"></p>
+@model CartViewModel
+@{
+    var error = TempData["CartError"] as string;
+    var openCart = TempData["OpenCart"] != null || error != null;
+}
+
+<dialog id="cart" aria-labelledby="cart-title" data-count="@Model.Count" data-open="@(openCart ? "yes" : "no")">
+    <form method="dialog">
+        <button class="close-cart" aria-label="Bağla">×</button>
+    </form>
+    <h2 id="cart-title">Səbət</h2>
+    <ul class="cart-items">
+        @foreach (var item in Model.Items)
+        {
+            <li>
+                <span>@item.Name × @item.Quantity</span>
+                <form asp-controller="Cart" asp-action="Change" method="post">
+                    <input type="hidden" name="id" value="@item.Id">
+                    <input type="hidden" name="quantity" value="-1">
+                    <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)">
+                    <button type="submit" aria-label="@item.Name saatını səbətdən çıxar">Çıxar</button>
+                </form>
+            </li>
+        }
+    </ul>
+    <p class="cart-total">@(Model.Count == 0 ? "Səbət boşdur." : $"Cəmi {Model.Total:0.##} ₼")</p>
+    @if (error != null)
+    {
+        <p role="alert">@error</p>
+    }
 </dialog>

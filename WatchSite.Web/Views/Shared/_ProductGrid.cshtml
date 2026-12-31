@@ -9,8 +9,14 @@
             <p class="product-type">@product.Category.Name</p>
             <h3>@product.Name</h3>
             <p class="product-price">@product.Price.ToString("0.##") ₼</p>
-            <button type="button" class="add-to-cart" data-product="@product.Id"
-                    aria-label="@product.Name saatını səbətə əlavə et">Səbətə əlavə et</button>
+            <form asp-controller="Cart" asp-action="Change" method="post">
+                <input type="hidden" name="id" value="@product.Id">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)">
+                <button type="submit" class="add-to-cart" aria-label="@product.Name saatını səbətə əlavə et">
+                    Səbətə əlavə et
+                </button>
+            </form>
         </article>
     }
 </div>

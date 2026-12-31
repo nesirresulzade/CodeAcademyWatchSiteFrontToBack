@@ -32,7 +32,17 @@ function applyFilter(category) {
 }
 
 for (const button of filters) {
-  button.addEventListener('click', () => applyFilter(button.dataset.filter));
+  button.addEventListener('click', () => {
+    const category = button.dataset.filter;
+    applyFilter(category);
+    const url = new URL(location.href);
+    if (category === 'Hamısı') url.searchParams.delete('kateqoriya');
+    else url.searchParams.set('kateqoriya', category);
+    history.replaceState(null, '', url);
+    for (const input of document.querySelectorAll('input[name="returnUrl"]')) {
+      input.value = url.pathname + url.search;
+    }
+  });
 }
 
 const initialFilter = new URLSearchParams(location.search).get('kateqoriya');
@@ -74,68 +84,10 @@ for (const tablist of document.querySelectorAll('[role="tablist"]')) {
   }
 }
 
-const config = document.querySelector('#cart-config');
 const dialog = document.querySelector('#cart');
-const cartItems = document.querySelector('.cart-items');
-const siteStatus = document.querySelector('#site-status');
-
-function renderCart(cart) {
-  cartItems.replaceChildren();
-  for (const item of cart.items) {
-    const row = document.createElement('li');
-    const label = document.createElement('span');
-    label.textContent = item.name + ' × ' + item.quantity;
-    const remove = document.createElement('button');
-    remove.dataset.remove = item.id;
-    remove.textContent = 'Çıxar';
-    remove.setAttribute('aria-label', item.name + ' saatını səbətdən çıxar');
-    row.append(label, remove);
-    cartItems.append(row);
-  }
-  document.querySelector('.cart-count').textContent = cart.count;
-  document.querySelector('.cart-total').textContent = cart.count ? 'Cəmi ' + cart.total + ' ₼' : 'Səbət boşdur.';
-}
-
-// Serialize updates so rapid clicks use the cookie returned by the preceding request.
-let pending = Promise.resolve();
-function updateCart(productId, delta) {
-  pending = pending.then(async () => {
-    const options = {};
-    if (productId) {
-      options.method = 'POST';
-      options.body = new URLSearchParams({
-        productId, delta,
-        __RequestVerificationToken: config.querySelector('input').value,
-      });
-    }
-    const response = await fetch(config.dataset.url, options);
-    if (!response.ok) throw new Error();
-    const cart = await response.json();
-    renderCart(cart);
-    if (delta === 1) {
-      const item = cart.items.find(x => x.id === Number(productId));
-      siteStatus.textContent = item.name + ' səbətə əlavə edildi. Say ' + item.quantity + '.';
-    } else if (delta === -1) {
-      (cartItems.querySelector('[data-remove="' + productId + '"]')
-        ?? cartItems.querySelector('button')
-        ?? dialog.querySelector('.close-cart')).focus();
-    }
-  }).catch(() => {
-    siteStatus.textContent = 'Səbəti yeniləmək mümkün olmadı.';
-    if (dialog.open) document.querySelector('.cart-total').textContent = siteStatus.textContent;
-  });
-}
-
+document.querySelector('.cart-count').textContent = dialog.dataset.count;
 document.querySelector('.cart-toggle').addEventListener('click', () => dialog.showModal());
-cartItems.addEventListener('click', event => {
-  const button = event.target.closest('[data-remove]');
-  if (button) updateCart(button.dataset.remove, -1);
-});
-for (const button of document.querySelectorAll('.add-to-cart')) {
-  button.addEventListener('click', () => updateCart(button.dataset.product, 1));
-}
-window.addEventListener('focus', () => { if (!dialog.open) updateCart(); });
-updateCart();
+if (dialog.dataset.open === 'yes') dialog.showModal();
 
 if (window.jQuery?.fn.owlCarousel) {
   const $ = window.jQuery;
