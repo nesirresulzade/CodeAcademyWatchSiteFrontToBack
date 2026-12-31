@@ -1,0 +1,8 @@
+#shop-list h2, #products > h2 { margin-bottom: 22px; }
+#shop-list + #products { padding-top: 0; }
+.shop-categories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.shop-categories a { text-align: center; }
+.shop-categories img { width: 100%; height: auto; }
+.shop-categories span { display: block; margin-top: 9px; }
+.shop-categories a:hover { color: var(--accent); }
+@media (max-width: 820px) { .shop-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

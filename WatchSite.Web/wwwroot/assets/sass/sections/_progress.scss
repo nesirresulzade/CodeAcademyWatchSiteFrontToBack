@@ -1,0 +1,11 @@
+.progress-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.progress-card:last-child { grid-column: 1 / -1; }
+.progress-card { border: 1px solid var(--line); padding: clamp(18px, 3vw, 32px); }
+.progress-card h2 { margin-bottom: 21px; font-size: 1.8rem; }
+.progress-item + .progress-item { margin-top: 14px; }
+.progress-item > div { display: flex; justify-content: space-between; gap: 10px; }
+.progress-item progress { appearance: none; border: 0; width: 100%; height: 7px; background: var(--paper); accent-color: var(--accent); }
+.progress-item progress::-webkit-progress-bar { background: var(--paper); }
+.progress-item progress::-webkit-progress-value { background: var(--accent); }
+.progress-item progress::-moz-progress-bar { background: var(--accent); }
+@media (max-width: 680px) { .progress-grid { grid-template-columns: 1fr; } }

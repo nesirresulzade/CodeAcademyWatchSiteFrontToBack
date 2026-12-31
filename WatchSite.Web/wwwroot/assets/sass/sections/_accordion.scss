@@ -1,0 +1,9 @@
+.accordion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.accordion-group details { margin-bottom: 9px; border: 1px solid var(--line); }
+.accordion-group summary { cursor: pointer; padding: 14px 16px; font-weight: 650; }
+.accordion-group details[open] summary { color: var(--accent); }
+.accordion-group details p { padding: 0 16px 15px; color: var(--muted); }
+.accordion-color summary { background: var(--paper); }
+.accordion-color details[open] summary { background: var(--navy); color: white; }
+.accordion-color details p { padding-top: 13px; }
+@media (max-width: 720px) { .accordion-grid { grid-template-columns: 1fr; gap: 17px; } }

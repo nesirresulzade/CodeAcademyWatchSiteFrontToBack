@@ -1,0 +1,27 @@
+body > header { position: relative; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 84px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.wordmark { display: inline-flex; align-items: center; gap: 8px; font: 700 1.65rem/1 var(--serif); letter-spacing: .15em; white-space: nowrap; }
+.brand-mark { width: 19px; height: 19px; border: 1px solid var(--accent); border-radius: 50%; position: relative; }
+.brand-mark::after { content: ""; position: absolute; left: 8px; top: 4px; width: 5px; height: 6px; border-left: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.wordmark-detail { font: 650 .55rem/1 var(--sans); letter-spacing: .08em; color: var(--accent); }
+body > header nav { display: flex; gap: clamp(13px, 2vw, 32px); align-items: center; }
+body > header nav a { position: relative; white-space: nowrap; font-size: .86rem; font-weight: 550; }
+body > header nav a:hover, body > header nav a[aria-current] { color: var(--accent); }
+body > header nav a[aria-current]::after { content: ""; position: absolute; height: 1px; inset: auto 0 -7px; background: currentColor; }
+.cart-toggle, .menu-toggle { border: 1px solid var(--line); color: var(--ink); background: white; padding: 8px 12px; font-size: .84rem; }
+.cart-toggle { display: flex; align-items: center; gap: 8px; }
+.cart-count { min-width: 19px; border-radius: 20px; background: var(--paper); text-align: center; }
+.menu-toggle { display: none; margin-left: auto; }
+#cart { width: min(440px, calc(100% - 32px)); border: 1px solid var(--line); padding: 26px; color: var(--ink); }
+#cart::backdrop { background: #101b2a99; }
+.close-cart { float: right; background: transparent; border: 0; font-size: 1.5rem; }
+.cart-items { list-style: none; padding: 0; }
+.cart-items li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cart-items button { border: 1px solid var(--line); background: var(--paper); }
+@media (max-width: 940px) {
+  .header-inner { min-height: 68px; gap: 8px; }
+  .menu-toggle { display: inline-block; }
+  body > header nav { display: none; position: absolute; inset: 100% 0 auto; background: white; border-bottom: 1px solid var(--line); padding: 20px 24px; align-items: flex-start; }
+  body > header nav.is-open { display: grid; }
+}
+@media (max-width: 420px) { .wordmark-detail { display: none; } }

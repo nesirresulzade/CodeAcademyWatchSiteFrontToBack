@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <title>@ViewData["Title"] | VAXT</title>
+  <link rel="stylesheet" href="~/assets/owlcarousel/owl.carousel.min.css">
+  <link rel="stylesheet" href="~/assets/owlcarousel/owl.theme.default.min.css">
+  <link rel="stylesheet" href="~/assets/css/style.css" asp-append-version="true">
+  <script src="~/assets/js/jquery.min.js" defer></script>
+  <script src="~/assets/owlcarousel/owl.carousel.min.js" defer></script>
+  <script src="~/assets/js/script.js" asp-append-version="true" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="wordmark" asp-controller="Home" asp-action="Index" aria-label="VAXT ana səhifə"><span class="brand-mark" aria-hidden="true"></span>VAXT<span class="wordmark-detail">SAAT ATELYESİ</span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menyu</button>
+      <nav id="navigation" aria-label="Əsas menyu">
+        <a asp-controller="Home" asp-action="Index" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "page" : null)">Ana səhifə</a>
+        <a asp-controller="Catalog" asp-action="Shop" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Shop" ? "page" : null)">Mağaza</a>
+        <a asp-controller="Catalog" asp-action="Products" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Products" ? "page" : null)">Məhsul siyahısı</a>
+        <a asp-controller="Home" asp-action="Faq" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Faq" ? "page" : null)">Suallar</a>
+        <a asp-controller="Catalog" asp-action="Scores" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Scores" ? "page" : null)">Göstəricilər</a>
+        <a asp-controller="Home" asp-action="Guide" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Guide" ? "page" : null)">Məlumat</a>
+      </nav>
+      <button type="button" class="cart-toggle" aria-haspopup="dialog"><span>Səbət</span><span class="cart-count">0</span></button>
+    </div>
+  </header>
+  <main>
+    @RenderBody()
+  </main>
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="wordmark" asp-controller="Home" asp-action="Index">VAXT</a><p>Qol saatları və saat atelyesi.</p></div>
+      <div><h2>Mağaza</h2><a asp-controller="Catalog" asp-action="Shop">Saat kolleksiyası</a><a asp-controller="Catalog" asp-action="Products">Məhsul siyahısı</a></div>
+      <div><h2>Müştəri xidməti</h2><a asp-controller="Home" asp-action="Faq">Tez-tez verilən suallar</a><a asp-controller="Home" asp-action="Guide">Çatdırılma və servis</a></div>
+      <div><h2>VAXT haqqında</h2><a asp-controller="Catalog" asp-action="Scores">Göstəricilər</a><a asp-controller="Home" asp-action="Index" asp-fragment="about">Atelyemiz</a></div>
+    </div>
+    <div class="container footer-bottom">© VAXT Saat Atelyesi</div>
+  </footer>
+  <div id="cart-config" hidden data-url="@Url.Action("Get", "Cart")">@Html.AntiForgeryToken()</div>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <form method="dialog"><button class="close-cart" aria-label="Bağla">×</button></form>
+    <h2 id="cart-title">Səbət</h2>
+    <ul class="cart-items"></ul>
+    <p class="cart-total"></p>
+  </dialog>
+  <div class="sr-only" role="status" id="site-status"></div>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

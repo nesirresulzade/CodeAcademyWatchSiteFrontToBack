@@ -1,0 +1,4 @@
+#say { background: var(--paper); padding: 54px 0; }
+.reviews { max-width: 680px; margin: 20px auto 0; }
+.reviews blockquote { margin: 0 auto 13px; font: italic clamp(1.15rem, 3vw, 1.7rem)/1.5 var(--serif); }
+.reviews figcaption { color: var(--muted); }

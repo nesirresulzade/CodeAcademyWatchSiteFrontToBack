@@ -1,0 +1,5 @@
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
+.blog-grid img { width: 100%; aspect-ratio: 1.55; object-fit: cover; }
+.blog-grid h3 { margin: 15px 0 7px; }
+.blog-grid p { color: var(--muted); }
+@media (max-width: 650px) { .blog-grid { grid-template-columns: 1fr; } }

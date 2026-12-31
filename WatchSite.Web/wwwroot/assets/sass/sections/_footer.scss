@@ -1,0 +1,8 @@
+body > footer { background: var(--navy); color: #e0e5ed; }
+.footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 24px; padding-block: 51px 38px; }
+.footer-grid h2 { color: white; font: 650 1rem/1.2 var(--sans); margin-bottom: 12px; }
+.footer-grid div > a:not(.wordmark), .footer-grid p { display: block; color: #c7d0db; font-size: .87rem; margin-top: 7px; }
+.footer-grid a:hover { color: var(--gold); }
+.footer-grid .wordmark { color: var(--gold); }
+.footer-bottom { border-top: 1px solid #ffffff26; padding-block: 17px; font-size: .8rem; }
+@media (max-width: 740px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
