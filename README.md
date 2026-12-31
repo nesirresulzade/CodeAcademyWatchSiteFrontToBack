@@ -15,11 +15,7 @@ dotnet ef database update --project WatchSite.Web
 dotnet run --project WatchSite.Web --launch-profile http
 ```
 
-[Ana səhifə](http://localhost:5097) açıldıqdan sonra ilkin kataloqla yoxlama üçün başqa terminalda bu əmri işlədin.
-
-```powershell
-./tests/Smoke.ps1
-```
+[Ana səhifə](http://localhost:5097)
 
 ## Struktur
 
