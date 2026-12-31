@@ -25,7 +25,7 @@ dotnet run --project WatchSite.Web --launch-profile http
 
 - `Data` qovluğunda DbContext, ilkin məlumatlar və miqrasiyalar yerləşir.
 - `Services/Interfaces` servis müqavilələrini saxlayır. Servislər `Program.cs` faylında qeydiyyatdan keçir.
-- `ViewComponents` kataloq və slayderi yükləyir. Razor görünüşləri `Views/Shared/Components` qovluğundadır.
+- `ViewComponents` səhifə bölmələrini və ümumi menyu, altbilgi və səbət pəncərəsini göstərir. Home və Catalog səhifələrində başlıq və komponent çağırışları yerləşir. Razor görünüşləri `Views/Shared/Components` qovluğundadır.
 - `wwwroot/assets` orijinal şəkilləri, CSS, Sass, JavaScript və Owl Carousel fayllarını saxlayır.
 - Səbətdə məhsul identifikatorları və sayları 30 günlük qorunan cookie-də saxlanır. Qiymətlər SQL Server-dən oxunur.
 - Abunə forması ünvanları bazaya yazır. E-poçt göndərmə xidməti qoşulmayıb.

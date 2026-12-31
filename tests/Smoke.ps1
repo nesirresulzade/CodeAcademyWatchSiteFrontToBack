@@ -15,6 +15,15 @@ foreach ($check in $checks) {
     $html = $page.Content
     if ([regex]::Matches($html, $check[1]).Count -ne $check[2]) { throw $check[0] }
     if ([regex]::Matches($html, 'aria-current="page"').Count -ne 1) { throw 'Navigation' }
+    if ($check[0] -eq '/') {
+        $sections = [regex]::Matches($html, '<section id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
+        if (($sections -join ',') -ne 'slider,products,about,experts,subscribe,blog,say,instagram') {
+            throw 'Home sections'
+        }
+        if ([regex]::Matches($html, 'data-filter=').Count -ne 7) { throw 'Home filters' }
+    } elseif ([regex]::Matches($html, 'class="page-title"').Count -ne 1) {
+        throw "Page title $($check[0])"
+    }
     $assets += [regex]::Matches($html, '(?:src|href)="(/assets/[^"]+)"') | ForEach-Object { $_.Groups[1].Value }
     Write-Output "PASS $($check[0])"
 }
