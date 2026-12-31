@@ -4,12 +4,12 @@ namespace WatchSite.Web.Controllers;
 
 public sealed class CatalogController : Controller
 {
-    [HttpGet("/shop-list.html")]
+    [HttpGet]
     public IActionResult Shop() => View();
 
-    [HttpGet("/product-list.html")]
+    [HttpGet]
     public IActionResult Products() => View();
 
-    [HttpGet("/progress.html")]
+    [HttpGet]
     public IActionResult Scores() => View();
 }

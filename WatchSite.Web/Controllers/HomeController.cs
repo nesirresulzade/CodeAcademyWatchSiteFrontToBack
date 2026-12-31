@@ -4,13 +4,12 @@ namespace WatchSite.Web.Controllers;
 
 public sealed class HomeController : Controller
 {
-    [HttpGet("/")]
-    [HttpGet("/index.html", Order = 1)]
+    [HttpGet]
     public IActionResult Index() => View();
 
-    [HttpGet("/accordion.html")]
+    [HttpGet]
     public IActionResult Faq() => View();
 
-    [HttpGet("/tab.html")]
+    [HttpGet]
     public IActionResult Guide() => View();
 }
