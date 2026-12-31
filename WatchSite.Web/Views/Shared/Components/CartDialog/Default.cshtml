@@ -1,0 +1,7 @@
+<div id="cart-config" hidden data-url="@Url.Action("Get", "Cart")">@Html.AntiForgeryToken()</div>
+<dialog id="cart" aria-labelledby="cart-title">
+  <form method="dialog"><button class="close-cart" aria-label="Bağla">×</button></form>
+  <h2 id="cart-title">Səbət</h2>
+  <ul class="cart-items"></ul>
+  <p class="cart-total"></p>
+</dialog>

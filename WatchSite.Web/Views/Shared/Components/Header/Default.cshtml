@@ -1,0 +1,15 @@
+<header>
+  <div class="container header-inner">
+    <a class="wordmark" asp-controller="Home" asp-action="Index" aria-label="VAXT ana səhifə"><span class="brand-mark" aria-hidden="true"></span>VAXT<span class="wordmark-detail">SAAT ATELYESİ</span></a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menyu</button>
+    <nav id="navigation" aria-label="Əsas menyu">
+      <a asp-controller="Home" asp-action="Index" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "page" : null)">Ana səhifə</a>
+      <a asp-controller="Catalog" asp-action="Shop" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Shop" ? "page" : null)">Mağaza</a>
+      <a asp-controller="Catalog" asp-action="Products" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Products" ? "page" : null)">Məhsul siyahısı</a>
+      <a asp-controller="Home" asp-action="Faq" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Faq" ? "page" : null)">Suallar</a>
+      <a asp-controller="Catalog" asp-action="Scores" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Scores" ? "page" : null)">Göstəricilər</a>
+      <a asp-controller="Home" asp-action="Guide" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Guide" ? "page" : null)">Məlumat</a>
+    </nav>
+    <button type="button" class="cart-toggle" aria-haspopup="dialog"><span>Səbət</span><span class="cart-count">0</span></button>
+  </div>
+</header>
