@@ -137,24 +137,6 @@ for (const button of document.querySelectorAll('.add-to-cart')) {
 window.addEventListener('focus', () => { if (!dialog.open) updateCart(); });
 updateCart();
 
-const subscribe = document.querySelector('#subscribe-form');
-subscribe?.addEventListener('submit', async event => {
-  event.preventDefault();
-  const result = document.querySelector('#subscribe-status');
-  const button = subscribe.querySelector('button');
-  button.disabled = true;
-  try {
-    const response = await fetch(subscribe.action, { method: 'POST', body: new FormData(subscribe) });
-    if (!response.ok) throw new Error();
-    subscribe.reset();
-    result.textContent = 'Abunəliyiniz təsdiqləndi.';
-  } catch {
-    result.textContent = 'Abunəlik alınmadı. E-poçt ünvanını yoxlayıb yenidən cəhd edin.';
-  } finally {
-    button.disabled = false;
-  }
-});
-
 if (window.jQuery?.fn.owlCarousel) {
   const $ = window.jQuery;
   $('.hero-rotator').addClass('owl-carousel').owlCarousel({

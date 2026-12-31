@@ -4,15 +4,30 @@ using WatchSite.Web.Services.Interfaces;
 
 namespace WatchSite.Web.Controllers;
 
-[ApiController]
-[Route("subscriptions")]
-public sealed class SubscriptionsController(ISubscriptionService subscriptions) : ControllerBase
+public class SubscriptionsController : Controller
 {
-    [HttpPost]
-    public async Task<IActionResult> Subscribe(
-        [FromForm, Required, EmailAddress, StringLength(254)] string email, CancellationToken ct)
+    private readonly ISubscriptionService _subscriptions;
+
+    public SubscriptionsController(ISubscriptionService subscriptions)
     {
-        await subscriptions.SubscribeAsync(email, ct);
-        return NoContent();
+        _subscriptions = subscriptions;
+    }
+
+    public async Task<IActionResult> Subscribe(string email)
+    {
+        if (Request.Method != "POST")
+            return RedirectToAction("Index", "Home");
+
+        if (string.IsNullOrWhiteSpace(email) || email.Length > 254 || !new EmailAddressAttribute().IsValid(email))
+        {
+            TempData["SubscribeMessage"] = "Düzgün e-poçt ünvanı daxil edin.";
+        }
+        else
+        {
+            await _subscriptions.SubscribeAsync(email, HttpContext.RequestAborted);
+            TempData["SubscribeMessage"] = "Abunəliyiniz təsdiqləndi.";
+        }
+
+        return RedirectToAction("Index", "Home", null, "subscribe");
     }
 }
