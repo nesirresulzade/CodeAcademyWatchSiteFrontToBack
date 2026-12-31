@@ -1,0 +1,27 @@
+@model IReadOnlyList<Slide>
+<section id="slider" aria-labelledby="hero-title">
+    <div class="hero-rotator owl-theme">
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            var slide = Model[i];
+            <div class="hero-slide @(i == 0 ? "" : "hero-slide-classic")">
+                <div class="container hero-inner">
+                    <div class="hero-copy">
+                        <p class="collection-label">@slide.Label</p>
+                        @if (i == 0)
+                        {
+                            <h1 id="hero-title">@slide.Heading<br> <em>@slide.Accent</em> @slide.Ending</h1>
+                        }
+                        else
+                        {
+                            <h2 class="hero-heading">@slide.Heading <em>@slide.Accent</em> @slide.Ending</h2>
+                        }
+                        <p>@slide.Description</p>
+                        <a class="button" asp-controller="Catalog" asp-action="@(slide.Category == null ? "Shop" : "Products")"
+                           asp-route-kateqoriya="@slide.Category?.Name">@slide.LinkText <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

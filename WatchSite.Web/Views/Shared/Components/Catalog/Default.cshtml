@@ -1,0 +1,31 @@
+@model CatalogViewModel
+@if (Model.FeaturedOnly)
+{
+    <section id="shop-list" class="container section-space" aria-labelledby="shop-heading">
+        <h2 id="shop-heading">Seçilmiş modellər</h2>
+        <partial name="_ProductGrid" model="Model.Products" />
+    </section>
+    <section id="products" class="container section-space" aria-labelledby="shop-categories">
+        <h2 id="shop-categories">Kateqoriyalar</h2>
+        <div class="shop-categories">
+            @foreach (var category in Model.Categories)
+            {
+                <a asp-controller="Catalog" asp-action="Products" asp-route-kateqoriya="@category.Name">
+                    <img src="~/assets/img/@category.Image" alt="" width="380" height="380" loading="lazy">
+                    <span>@category.Name</span>
+                </a>
+            }
+        </div>
+    </section>
+}
+else
+{
+    <div class="category" role="group" aria-label="Saat kateqoriyaları">
+        <button type="button" data-filter="Hamısı" aria-pressed="true">Hamısı</button>
+        @foreach (var category in Model.Categories)
+        {
+            <button type="button" data-filter="@category.Name" aria-pressed="false">@category.Name</button>
+        }
+    </div>
+    <partial name="_ProductGrid" model="Model.Products" />
+}

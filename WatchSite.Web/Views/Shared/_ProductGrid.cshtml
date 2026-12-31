@@ -1,0 +1,16 @@
+@model IReadOnlyList<Product>
+<div class="product-grid">
+    @foreach (var product in Model)
+    {
+        <article class="product-item" data-category="@product.Category.Name" data-name="@product.Name">
+            <div class="product-image">
+                <img src="~/assets/img/@product.Image" alt="@product.Name qol saatı" width="380" height="380" loading="lazy">
+            </div>
+            <p class="product-type">@product.Category.Name</p>
+            <h3>@product.Name</h3>
+            <p class="product-price">@product.Price.ToString("0.##") ₼</p>
+            <button type="button" class="add-to-cart" data-product="@product.Id"
+                    aria-label="@product.Name saatını səbətə əlavə et">Səbətə əlavə et</button>
+        </article>
+    }
+</div>
