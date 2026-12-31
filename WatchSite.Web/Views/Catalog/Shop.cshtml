@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Mağaza";
+}
+
+    <section class="page-title" id="shop-list-title">
+      <div class="container"><h1>Mağaza</h1><p>VAXT qol saatı kolleksiyası</p></div>
+    </section>
+    @await Component.InvokeAsync("Catalog", new { featuredOnly = true })

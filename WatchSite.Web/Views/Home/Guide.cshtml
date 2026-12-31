@@ -1,0 +1,29 @@
+@model IReadOnlyList<Guide>
+@{
+    ViewData["Title"] = "Məlumat";
+}
+
+    <section class="page-title" id="tab-title">
+      <div class="container"><h1>Saat haqqında məlumat</h1><p>Mexanizmlər, kəmərlər və qulluq</p></div>
+    </section>
+    <section id="tab" class="container section-space tab-grid" aria-label="Məlumat bölmələri">
+      @foreach (var group in Model.GroupBy(x => x.GroupNumber))
+      {
+        <div class="tab-group tab@(group.Key + 1)">
+          <div role="tablist" aria-label="@group.First().GroupTitle" aria-orientation="@(group.Key == 3 ? "vertical" : "horizontal")">
+            @foreach (var item in group)
+            {
+              var selected = item == group.First();
+              <button type="button" role="tab" id="tab-@item.Id" aria-selected="@(selected ? "true" : "false")"
+                      tabindex="@(selected ? 0 : -1)" aria-controls="panel-@item.Id">@item.Title</button>
+            }
+          </div>
+          @foreach (var item in group)
+          {
+            <div role="tabpanel" id="panel-@item.Id" aria-labelledby="tab-@item.Id" tabindex="0" hidden="@(item != group.First())">
+              <p>@item.Body</p>
+            </div>
+          }
+        </div>
+      }
+    </section>
