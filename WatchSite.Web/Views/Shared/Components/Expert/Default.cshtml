@@ -1,0 +1,11 @@
+@model IReadOnlyList<Expert>
+
+<section id="experts" class="container section-space centered">
+  <h2>Saat mütəxəssisləri</h2>
+  <div class="expert-grid">
+    @foreach (var expert in Model)
+    {
+      <article><h3>@expert.Name</h3><p>@expert.Specialty</p></article>
+    }
+  </div>
+</section>

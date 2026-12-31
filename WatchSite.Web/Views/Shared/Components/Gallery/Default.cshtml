@@ -1,0 +1,11 @@
+@model IReadOnlyList<Product>
+
+<section id="instagram" aria-labelledby="gallery-title">
+  <h2 id="gallery-title" class="sr-only">Saat qalereyası</h2>
+  <div class="gallery owl-theme">
+    @foreach (var product in Model)
+    {
+      <img src="~/assets/img/@product.Image" alt="@product.Name" width="380" height="380" loading="lazy">
+    }
+  </div>
+</section>

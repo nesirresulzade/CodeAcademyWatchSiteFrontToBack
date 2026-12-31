@@ -1,0 +1,10 @@
+@model CatalogViewModel
+
+<div class="category" role="group" aria-label="Saat kateqoriyaları">
+    <button type="button" data-filter="Hamısı" aria-pressed="true">Hamısı</button>
+    @foreach (var category in Model.Categories)
+    {
+        <button type="button" data-filter="@category.Name" aria-pressed="false">@category.Name</button>
+    }
+</div>
+<partial name="_ProductGrid" model="Model.Products" />

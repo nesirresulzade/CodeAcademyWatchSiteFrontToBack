@@ -1,0 +1,12 @@
+@model IReadOnlyList<Review>
+
+<section id="say" class="centered">
+  <div class="container"><h2>Müştəri rəyləri</h2>
+    <div class="reviews owl-theme">
+      @foreach (var review in Model)
+      {
+        <figure><blockquote>@review.Comment</blockquote><figcaption>@review.Author</figcaption></figure>
+      }
+    </div>
+  </div>
+</section>

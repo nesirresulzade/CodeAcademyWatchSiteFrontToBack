@@ -1,64 +1,19 @@
-@model HomeViewModel
 @{
     ViewData["Title"] = "Ana səhifə";
 }
 
-    @await Component.InvokeAsync("HeroSlider")
-    <section id="products" class="container section-space" aria-labelledby="products-title">
-      <div class="catalog-heading"><h2 id="products-title">Seçilmiş saatlar</h2><a asp-controller="Catalog" asp-action="Products">Bütün saatlar <span aria-hidden="true">↗</span></a></div>
-      @await Component.InvokeAsync("Catalog")
-    </section>
-    <section id="about">
-      <div class="container about-layout">
-        <img src="~/assets/img/workshop.jpg" alt="Saat atelyesinin kolleksiyasından qol saatı" loading="lazy">
-        <div><h2>Doğru saatı seçin</h2><p>Korpus ölçüsündən kəmər materialına qədər hər detal saatın biləyinizdə necə oturmasına təsir edir.</p>
-          <ul><li>Gündəlik istifadə üçün yüngül kəmərlər</li><li>Avtomatik və kvars mexanizmlər</li><li>Suya davamlı idman modelləri</li></ul>
-          <a class="text-link" asp-controller="Home" asp-action="Guide">Saatlar haqqında ətraflı ↗</a></div>
-      </div>
-    </section>
-    <section id="experts" class="container section-space centered">
-      <h2>Saat mütəxəssisləri</h2>
-      <div class="expert-grid">
-        @foreach (var expert in Model.Experts)
-        {
-          <article><h3>@expert.Name</h3><p>@expert.Specialty</p></article>
-        }
-      </div>
-    </section>
-    <section id="subscribe" class="centered">
-      <div class="container"><h2>Yeni kolleksiyalardan xəbərdar olun</h2>
-        <form id="subscribe-form" method="post" asp-controller="Subscriptions" asp-action="Subscribe"><label class="sr-only" for="email">E-poçt ünvanı</label><input type="email" id="email" name="email" maxlength="254" required placeholder="E-poçt ünvanınız"><button class="button" type="submit">Abunə ol</button></form>
-        <p id="subscribe-status" role="status"></p>
-      </div>
-    </section>
-    <section id="blog" class="container section-space">
-      <h2 class="centered">Bloqdan</h2>
-      <div class="blog-grid">
-        @foreach (var post in Model.Posts)
-        {
-          <article>
-            <img src="~/assets/img/@post.Image" alt="@post.ImageAlt" loading="lazy">
-            <h3>@post.Title</h3><p>@post.Summary</p>
-          </article>
-        }
-      </div>
-    </section>
-    <section id="say" class="centered">
-      <div class="container"><h2>Müştəri rəyləri</h2>
-        <div class="reviews owl-theme">
-          @foreach (var review in Model.Reviews)
-          {
-            <figure><blockquote>@review.Comment</blockquote><figcaption>@review.Author</figcaption></figure>
-          }
-        </div>
-      </div>
-    </section>
-    <section id="instagram" aria-labelledby="gallery-title">
-      <h2 id="gallery-title" class="sr-only">Saat qalereyası</h2>
-      <div class="gallery owl-theme">
-        @foreach (var product in Model.Gallery)
-        {
-          <img src="~/assets/img/@product.Image" alt="@product.Name" width="380" height="380" loading="lazy">
-        }
-      </div>
-    </section>
+@await Component.InvokeAsync("HeroSlider")
+
+@await Component.InvokeAsync("Catalog")
+
+@await Component.InvokeAsync("About")
+
+@await Component.InvokeAsync("Expert")
+
+@await Component.InvokeAsync("Subscribe")
+
+@await Component.InvokeAsync("Blog")
+
+@await Component.InvokeAsync("Review")
+
+@await Component.InvokeAsync("Gallery")

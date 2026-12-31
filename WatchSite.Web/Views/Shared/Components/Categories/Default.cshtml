@@ -1,0 +1,14 @@
+@model IReadOnlyList<Category>
+
+<section id="products" class="container section-space" aria-labelledby="shop-categories">
+    <h2 id="shop-categories">Kateqoriyalar</h2>
+    <div class="shop-categories">
+        @foreach (var category in Model)
+        {
+            <a asp-controller="Catalog" asp-action="Products" asp-route-kateqoriya="@category.Name">
+                <img src="~/assets/img/@category.Image" alt="" width="380" height="380" loading="lazy">
+                <span>@category.Name</span>
+            </a>
+        }
+    </div>
+</section>
