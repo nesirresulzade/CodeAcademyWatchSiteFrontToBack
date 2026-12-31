@@ -1,22 +1,12 @@
-@model IReadOnlyList<Faq>
 @{
     ViewData["Title"] = "Suallar";
 }
 
-    <section class="page-title" id="accordion-title">
-      <div class="container"><h1>Tez-tez verilən suallar</h1><p>Saat seçimi, qulluq və çatdırılma</p></div>
-    </section>
-    <section id="accordion" class="container section-space accordion-grid" aria-label="Suallar və cavablar">
-      @foreach (var group in Model.GroupBy(x => x.GroupNumber))
-      {
-        <div class="accordion-group @(group.Key >= 2 ? "accordion-color" : "")">
-          @foreach (var item in group)
-          {
-            <details name="faq-@group.Key" open="@(item == group.First())">
-              <summary>@item.Question</summary>
-              <p>@item.Answer</p>
-            </details>
-          }
-        </div>
-      }
-    </section>
+@await Component.InvokeAsync("PageTitle", new
+{
+    id = "accordion-title",
+    heading = "Tez-tez verilən suallar",
+    description = "Saat seçimi, qulluq və çatdırılma"
+})
+
+@await Component.InvokeAsync("Faq")

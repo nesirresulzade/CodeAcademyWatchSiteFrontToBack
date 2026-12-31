@@ -1,0 +1,16 @@
+@model IReadOnlyList<Faq>
+
+<section id="accordion" class="container section-space accordion-grid" aria-label="Suallar və cavablar">
+  @foreach (var group in Model.GroupBy(x => x.GroupNumber))
+  {
+    <div class="accordion-group @(group.Key >= 2 ? "accordion-color" : "")">
+      @foreach (var item in group)
+      {
+        <details name="faq-@group.Key" open="@(item == group.First())">
+          <summary>@item.Question</summary>
+          <p>@item.Answer</p>
+        </details>
+      }
+    </div>
+  }
+</section>

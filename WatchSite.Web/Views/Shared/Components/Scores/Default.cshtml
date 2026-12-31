@@ -1,0 +1,17 @@
+@model IReadOnlyList<Score>
+
+<section id="progress" class="container section-space progress-grid" aria-label="Model göstəriciləri">
+  @foreach (var group in Model.GroupBy(x => x.ProductId))
+  {
+    <article class="progress-card">
+      <h2>@group.First().Product.Name</h2>
+      @foreach (var score in group)
+      {
+        <div class="progress-item">
+          <div><label for="score-@score.Id">@score.Label</label><span>@score.Value%</span></div>
+          <progress id="score-@score.Id" value="@score.Value" max="100">@score.Value%</progress>
+        </div>
+      }
+    </article>
+  }
+</section>

@@ -1,23 +1,12 @@
-@model IReadOnlyList<Score>
 @{
     ViewData["Title"] = "Göstəricilər";
 }
 
-    <section class="page-title" id="progress-title">
-      <div class="container"><h1>Göstəricilər</h1><p>Seçilmiş modellərin 100 ballıq nümunə qiymətləndirməsi</p></div>
-    </section>
-    <section id="progress" class="container section-space progress-grid" aria-label="Model göstəriciləri">
-      @foreach (var group in Model.GroupBy(x => x.ProductId))
-      {
-        <article class="progress-card">
-          <h2>@group.First().Product.Name</h2>
-          @foreach (var score in group)
-          {
-            <div class="progress-item">
-              <div><label for="score-@score.Id">@score.Label</label><span>@score.Value%</span></div>
-              <progress id="score-@score.Id" value="@score.Value" max="100">@score.Value%</progress>
-            </div>
-          }
-        </article>
-      }
-    </section>
+@await Component.InvokeAsync("PageTitle", new
+{
+    id = "progress-title",
+    heading = "Göstəricilər",
+    description = "Seçilmiş modellərin 100 ballıq nümunə qiymətləndirməsi"
+})
+
+@await Component.InvokeAsync("Scores")

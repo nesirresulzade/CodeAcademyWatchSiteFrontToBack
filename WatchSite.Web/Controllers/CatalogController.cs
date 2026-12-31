@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using WatchSite.Web.Services.Interfaces;
 
 namespace WatchSite.Web.Controllers;
 
-public sealed class CatalogController(ICatalogService catalog) : Controller
+public sealed class CatalogController : Controller
 {
     [HttpGet("/shop-list.html")]
     public IActionResult Shop() => View();
@@ -12,6 +11,5 @@ public sealed class CatalogController(ICatalogService catalog) : Controller
     public IActionResult Products() => View();
 
     [HttpGet("/progress.html")]
-    public async Task<IActionResult> Scores(CancellationToken ct) =>
-        View(await catalog.GetScoresAsync(ct));
+    public IActionResult Scores() => View();
 }

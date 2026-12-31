@@ -2,8 +2,11 @@
     ViewData["Title"] = "Məhsul siyahısı";
 }
 
-    <section class="page-title" id="product-list-title">
-      <div class="container"><h1>Məhsul siyahısı</h1><p>Bütün saat modelləri və qiymətləri</p></div>
-    </section>
+@await Component.InvokeAsync("PageTitle", new
+{
+    id = "product-list-title",
+    heading = "Məhsul siyahısı",
+    description = "Bütün saat modelləri və qiymətləri"
+})
 
 @await Component.InvokeAsync("ProductList")
